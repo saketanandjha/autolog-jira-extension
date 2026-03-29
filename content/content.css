@@ -1,0 +1,282 @@
+/* ====================================================
+   AutoLog v2 — content.css (FINAL)
+   Floating Action Button & Quick-Log Panel
+   Injected into *.atlassian.net pages
+   ==================================================== */
+
+/* ===== FAB (Floating Action Button) ===== */
+#autolog-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 99999;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: #0052CC;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 82, 204, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.15s;
+  line-height: 1;
+}
+
+#autolog-fab:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 24px rgba(0, 82, 204, 0.5);
+  background: #0065FF;
+}
+
+#autolog-fab:active {
+  transform: scale(0.95);
+}
+
+/* ===== PANEL ===== */
+#autolog-panel {
+  position: fixed;
+  bottom: 84px;
+  right: 24px;
+  z-index: 99999;
+  width: 320px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(9, 30, 66, 0.2), 0 0 0 1px rgba(9, 30, 66, 0.08);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  color: #172B4D;
+  animation: autolog-slide-up 0.25s ease;
+  overflow: hidden;
+}
+
+@keyframes autolog-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== PANEL HEADER ===== */
+.autolog-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  background: #0052CC;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.autolog-panel-close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0 4px;
+  border-radius: 3px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.autolog-panel-close:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ===== PANEL BODY ===== */
+.autolog-panel-body {
+  padding: 14px;
+}
+
+/* ===== FIELDS ===== */
+.autolog-panel-field {
+  margin-bottom: 10px;
+}
+
+.autolog-panel-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6B778C;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 3px;
+}
+
+.autolog-panel-field input {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #DFE1E6;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #172B4D;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  background: #FAFBFC;
+}
+
+.autolog-panel-field input:focus {
+  border-color: #0052CC;
+  box-shadow: 0 0 0 2px rgba(0, 82, 204, 0.1);
+  background: #fff;
+}
+
+.autolog-panel-field input[readonly] {
+  background: #F4F5F7;
+  color: #42526E;
+  cursor: default;
+}
+
+.autolog-panel-field input[type="date"] {
+  cursor: pointer;
+}
+
+/* ===== TIME CHIPS ===== */
+.autolog-panel-chips {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.autolog-chip {
+  background: #EBECF0;
+  border: 1px solid transparent;
+  padding: 4px 12px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  color: #42526E;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+.autolog-chip:hover {
+  background: #DFE1E6;
+}
+
+.autolog-chip.active {
+  background: #DEEBFF;
+  border-color: #0052CC;
+  color: #0052CC;
+}
+
+/* ===== LOG BUTTON ===== */
+.autolog-panel-btn {
+  width: 100%;
+  padding: 9px 16px;
+  background: #0052CC;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+  margin-top: 4px;
+}
+
+.autolog-panel-btn:hover {
+  background: #0065FF;
+}
+
+.autolog-panel-btn:disabled {
+  background: #B3D4FF;
+  cursor: not-allowed;
+}
+
+/* ===== STATUS ===== */
+.autolog-panel-status {
+  margin-top: 8px;
+  font-size: 12px;
+  text-align: center;
+  min-height: 18px;
+  line-height: 1.4;
+}
+
+.autolog-panel-status.success {
+  color: #36B37E;
+}
+
+.autolog-panel-status.error {
+  color: #FF5630;
+}
+
+.autolog-panel-status.warning {
+  color: #FF8B00;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-height: 600px) {
+  #autolog-panel {
+    bottom: 12px;
+    right: 12px;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+  }
+
+  #autolog-fab {
+    bottom: 12px;
+    right: 12px;
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+  }
+}
+
+/* ===== DARK MODE SUPPORT ===== */
+@media (prefers-color-scheme: dark) {
+  #autolog-panel {
+    background: #1B2638;
+    color: #B8C7E0;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  .autolog-panel-field input {
+    background: #0D1424;
+    border-color: #344563;
+    color: #B8C7E0;
+  }
+
+  .autolog-panel-field input:focus {
+    border-color: #4C9AFF;
+    box-shadow: 0 0 0 2px rgba(76, 154, 255, 0.2);
+    background: #1B2638;
+  }
+
+  .autolog-panel-field input[readonly] {
+    background: #0D1424;
+    color: #8993A4;
+  }
+
+  .autolog-panel-field label {
+    color: #8993A4;
+  }
+
+  .autolog-chip {
+    background: #344563;
+    color: #B8C7E0;
+  }
+
+  .autolog-chip:hover {
+    background: #42526E;
+  }
+
+  .autolog-chip.active {
+    background: #0052CC;
+    border-color: #4C9AFF;
+    color: #fff;
+  }
+}

@@ -1,0 +1,233 @@
+/* ====================================================
+   AutoLog v2 — options.css (FINAL)
+   ==================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  color: #172B4D;
+  background: #F4F5F7;
+  min-height: 100vh;
+}
+
+.options-container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+.options-header {
+  margin-bottom: 24px;
+}
+.options-header h1 {
+  font-size: 22px;
+  color: #0052CC;
+  margin-bottom: 4px;
+}
+.subtitle {
+  color: #6B778C;
+  font-size: 13px;
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(9,30,66,0.08);
+}
+.section-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  color: #172B4D;
+}
+
+/* ===== FIELDS ===== */
+.field {
+  margin-bottom: 14px;
+}
+.field:last-child { margin-bottom: 0; }
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #42526E;
+  margin-bottom: 4px;
+}
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="password"],
+.field input[type="number"],
+.field input[type="time"],
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #DFE1E6;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: #0052CC;
+  box-shadow: 0 0 0 2px rgba(0,82,204,0.1);
+}
+
+.field-help {
+  display: block;
+  font-size: 11px;
+  color: #97A0AF;
+  margin-top: 4px;
+}
+.field-help a {
+  color: #0052CC;
+  text-decoration: none;
+}
+.field-help a:hover { text-decoration: underline; }
+.field-help code {
+  background: #F4F5F7;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.input-addon {
+  display: flex;
+  align-items: center;
+}
+.input-addon input {
+  flex: 1;
+  border-radius: 4px 0 0 4px !important;
+}
+.addon-text {
+  padding: 8px 10px;
+  background: #F4F5F7;
+  border: 1px solid #DFE1E6;
+  border-left: none;
+  border-radius: 0 4px 4px 0;
+  font-size: 12px;
+  color: #6B778C;
+  white-space: nowrap;
+}
+
+.input-password-row {
+  display: flex;
+  gap: 6px;
+}
+.input-password-row input { flex: 1; }
+
+.field-row {
+  display: flex;
+  gap: 12px;
+}
+.field-row .field { flex: 1; }
+
+/* ===== CHECKBOXES ===== */
+.field label input[type="checkbox"] {
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* ===== WORK DAY CHIPS ===== */
+.workday-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.day-chip {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 10px;
+  background: #EBECF0;
+  border-radius: 16px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.day-chip:hover { background: #DFE1E6; }
+.day-chip input:checked + * { color: #0052CC; }
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+  background: #0052CC;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+.btn-primary:hover { background: #0065FF; }
+.btn-primary:disabled { background: #B3D4FF; cursor: not-allowed; }
+
+.btn-lg { padding: 10px 24px; font-size: 14px; }
+
+.btn-sm {
+  background: #EBECF0;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #42526E;
+  transition: background 0.15s;
+}
+.btn-sm:hover { background: #DFE1E6; }
+
+.btn-danger {
+  background: #FFEBE6;
+  color: #DE350B;
+}
+.btn-danger:hover { background: #FFBDAD; }
+
+.test-status {
+  margin-top: 8px;
+  font-size: 12px;
+  min-height: 18px;
+}
+.test-status.success { color: #36B37E; }
+.test-status.error { color: #FF5630; }
+
+.data-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ===== SAVE BAR ===== */
+.save-bar {
+  text-align: center;
+  margin: 20px 0;
+}
+.save-status {
+  margin-top: 8px;
+  font-size: 13px;
+  min-height: 18px;
+}
+.save-status.success { color: #36B37E; }
+.save-status.error { color: #FF5630; }
+
+/* ===== FOOTER ===== */
+.options-footer {
+  text-align: center;
+  padding: 16px 0;
+  font-size: 11px;
+  color: #97A0AF;
+}

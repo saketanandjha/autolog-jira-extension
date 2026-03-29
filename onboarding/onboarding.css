@@ -1,0 +1,231 @@
+/* ====================================================
+   AutoLog v2 — onboarding.css (FINAL)
+   ==================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #F4F5F7 0%, #DEEBFF 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #172B4D;
+}
+
+.onboarding-container {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(9,30,66,0.12);
+  max-width: 520px;
+  width: 100%;
+  margin: 20px;
+  padding: 32px;
+}
+
+/* ===== STEPS BAR ===== */
+.steps-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 28px;
+}
+.step-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #EBECF0;
+  color: #6B778C;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+.step-dot.active {
+  background: #0052CC;
+  color: #fff;
+}
+.step-dot.done {
+  background: #36B37E;
+  color: #fff;
+}
+.step-line {
+  width: 40px;
+  height: 2px;
+  background: #EBECF0;
+}
+
+/* ===== STEPS ===== */
+.step {
+  display: none;
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+}
+.step.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.step-icon { font-size: 48px; margin-bottom: 12px; }
+
+.step h1 {
+  font-size: 22px;
+  margin-bottom: 8px;
+  color: #172B4D;
+}
+.step h2 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: #172B4D;
+}
+.step p {
+  color: #6B778C;
+  font-size: 14px;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* ===== FEATURES GRID ===== */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.feature {
+  background: #F4F5F7;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #42526E;
+}
+
+/* ===== FIELDS ===== */
+.field {
+  margin-bottom: 14px;
+  text-align: left;
+}
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #42526E;
+  margin-bottom: 4px;
+}
+.field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #DFE1E6;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.field input:focus {
+  border-color: #0052CC;
+  box-shadow: 0 0 0 2px rgba(0,82,204,0.1);
+}
+.field-help {
+  display: block;
+  font-size: 11px;
+  color: #97A0AF;
+  margin-top: 4px;
+}
+.field-help a { color: #0052CC; text-decoration: none; }
+.field-help a:hover { text-decoration: underline; }
+
+.input-addon {
+  display: flex;
+  align-items: center;
+}
+.input-addon input {
+  border-radius: 6px 0 0 6px !important;
+}
+.addon-text {
+  padding: 10px 12px;
+  background: #F4F5F7;
+  border: 1px solid #DFE1E6;
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+  font-size: 13px;
+  color: #6B778C;
+  white-space: nowrap;
+}
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+  background: #0052CC;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+.btn-primary:hover { background: #0065FF; }
+.btn-primary:disabled { background: #B3D4FF; cursor: not-allowed; }
+
+.btn-lg { padding: 12px 28px; font-size: 15px; }
+
+.btn-link {
+  background: none;
+  border: none;
+  color: #0052CC;
+  cursor: pointer;
+  font-size: 13px;
+}
+.btn-link:hover { text-decoration: underline; }
+
+.test-status {
+  margin-top: 10px;
+  font-size: 13px;
+  min-height: 20px;
+}
+.test-status.success { color: #36B37E; }
+.test-status.error { color: #FF5630; }
+
+.step-nav {
+  margin-top: 16px;
+}
+
+/* ===== TIPS ===== */
+.tips-card {
+  background: #F4F5F7;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 20px 0;
+  text-align: left;
+}
+.tips-card h3 {
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: #172B4D;
+}
+.tips-card ul {
+  list-style: none;
+  padding: 0;
+}
+.tips-card li {
+  font-size: 13px;
+  color: #42526E;
+  padding: 3px 0;
+  line-height: 1.5;
+}
+.tips-card li::before {
+  content: '→ ';
+  color: #0052CC;
+  font-weight: 600;
+}

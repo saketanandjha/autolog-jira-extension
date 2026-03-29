@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoLog — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-container">
+    <header class="options-header">
+      <h1>⚡ AutoLog Settings</h1>
+      <p class="subtitle">Configure your Jira connection, targets, and preferences.</p>
+    </header>
+
+    <!-- CONNECTION -->
+    <section class="section">
+      <h2 class="section-title">🔗 Jira Connection</h2>
+      <div class="field">
+        <label for="opt-domain">Jira Domain</label>
+        <div class="input-addon">
+          <input type="text" id="opt-domain" placeholder="your-company">
+          <span class="addon-text">.atlassian.net</span>
+        </div>
+        <span class="field-help">Just the subdomain, not the full URL.</span>
+      </div>
+      <div class="field">
+        <label for="opt-email">Email</label>
+        <input type="email" id="opt-email" placeholder="you@company.com">
+      </div>
+      <div class="field">
+        <label for="opt-token">API Token</label>
+        <div class="input-password-row">
+          <input type="password" id="opt-token" placeholder="Your Atlassian API token">
+          <button id="opt-toggle-token" class="btn-sm" type="button">Show</button>
+        </div>
+        <span class="field-help">
+          Generate at <a href="https://id.atlassian.com/manage-profile/security/api-tokens" target="_blank">Atlassian API Tokens</a>
+        </span>
+      </div>
+      <button id="opt-test-btn" class="btn-primary">🧪 Test Connection</button>
+      <div id="opt-test-status" class="test-status"></div>
+    </section>
+
+    <!-- TARGETS -->
+    <section class="section">
+      <h2 class="section-title">🎯 Daily Target</h2>
+      <div class="field">
+        <label>
+          <input type="checkbox" id="opt-enable-target" checked> Enable Daily Target
+        </label>
+      </div>
+      <div class="field">
+        <label for="opt-daily-target">Target Hours</label>
+        <input type="number" id="opt-daily-target" min="1" max="24" step="0.5" value="8">
+      </div>
+      <div class="field">
+        <label for="opt-timezone">Timezone</label>
+        <select id="opt-timezone"></select>
+      </div>
+    </section>
+
+    <!-- WORK SCHEDULE -->
+    <section class="section">
+      <h2 class="section-title">📅 Work Schedule</h2>
+      <div class="field">
+        <label>Work Days</label>
+        <div class="workday-chips">
+          <label class="day-chip"><input type="checkbox" value="1" checked> Mon</label>
+          <label class="day-chip"><input type="checkbox" value="2" checked> Tue</label>
+          <label class="day-chip"><input type="checkbox" value="3" checked> Wed</label>
+          <label class="day-chip"><input type="checkbox" value="4" checked> Thu</label>
+          <label class="day-chip"><input type="checkbox" value="5" checked> Fri</label>
+          <label class="day-chip"><input type="checkbox" value="6"> Sat</label>
+          <label class="day-chip"><input type="checkbox" value="0"> Sun</label>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="opt-work-start">Work Start</label>
+          <input type="time" id="opt-work-start" value="09:00">
+        </div>
+        <div class="field">
+          <label for="opt-log-off">Log Off</label>
+          <input type="time" id="opt-log-off" value="18:00">
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTIFICATIONS -->
+    <section class="section">
+      <h2 class="section-title">🔔 Notifications</h2>
+      <div class="field">
+        <label><input type="checkbox" id="opt-notif-eod" checked> End-of-day reminder</label>
+      </div>
+      <div class="field">
+        <label><input type="checkbox" id="opt-notif-target" checked> Target reached celebration</label>
+      </div>
+      <div class="field">
+        <label><input type="checkbox" id="opt-notif-zero"> Zero-log warning (morning)</label>
+      </div>
+      <div class="field">
+        <label><input type="checkbox" id="opt-notif-morning"> Morning summary</label>
+      </div>
+      <div class="field">
+        <label><input type="checkbox" id="opt-notif-streak"> Streak milestones</label>
+      </div>
+    </section>
+
+    <!-- AI -->
+    <section class="section">
+      <h2 class="section-title">🤖 AI Integration</h2>
+      <div class="field">
+        <label for="opt-ai-key">AI API Key</label>
+        <div class="input-password-row">
+          <input type="password" id="opt-ai-key" placeholder="Gemini / Groq / OpenAI key">
+          <button id="opt-toggle-ai" class="btn-sm" type="button">Show</button>
+        </div>
+        <span class="field-help">
+          Gemini keys start with <code>AIza</code>, Groq with <code>gsk_</code>, OpenAI with <code>sk-</code>. Auto-detected.
+        </span>
+      </div>
+    </section>
+
+    <!-- LEAVE DAYS -->
+    <section class="section">
+      <h2 class="section-title">🏖️ Leave / Holidays</h2>
+      <div class="field">
+        <label for="opt-leave-days">Leave Dates (comma-separated, YYYY-MM-DD)</label>
+        <textarea id="opt-leave-days" rows="3" placeholder="2025-01-01, 2025-08-15, 2025-12-25"></textarea>
+        <span class="field-help">Notifications will be skipped on these dates.</span>
+      </div>
+    </section>
+
+    <!-- DATA -->
+    <section class="section">
+      <h2 class="section-title">💾 Data</h2>
+      <div class="data-actions">
+        <button id="opt-export-btn" class="btn-sm">📤 Export Settings</button>
+        <button id="opt-import-btn" class="btn-sm">📥 Import Settings</button>
+        <input type="file" id="opt-import-file" accept=".json" style="display:none">
+        <button id="opt-clear-cache-btn" class="btn-sm btn-danger">🗑️ Clear Cache</button>
+      </div>
+    </section>
+
+    <!-- SAVE -->
+    <div class="save-bar">
+      <button id="opt-save-btn" class="btn-primary btn-lg">💾 Save All Settings</button>
+      <div id="opt-save-status" class="save-status"></div>
+    </div>
+
+    <!-- ABOUT -->
+    <footer class="options-footer">
+      <p>AutoLog v2.0.0 — Built for productive teams.</p>
+    </footer>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

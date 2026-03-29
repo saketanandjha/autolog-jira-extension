@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head><title>AutoLog Icon Generator</title></head>
+<body>
+  <h2>Right-click each icon below → "Save image as..." → save to your autolog/icons/ folder</h2>
+  <div>
+    <p>Save as: <strong>icon16.png</strong></p>
+    <canvas id="c16" width="16" height="16"></canvas>
+  </div>
+  <div>
+    <p>Save as: <strong>icon48.png</strong></p>
+    <canvas id="c48" width="48" height="48"></canvas>
+  </div>
+  <div>
+    <p>Save as: <strong>icon128.png</strong></p>
+    <canvas id="c128" width="128" height="128"></canvas>
+  </div>
+  <script>
+    function drawIcon(id, size) {
+      const canvas = document.getElementById(id);
+      const ctx = canvas.getContext('2d');
+      // Background
+      ctx.fillStyle = '#0052CC';
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, size * 0.2);
+      ctx.fill();
+      // Clock circle
+      const cx = size / 2, cy = size / 2, r = size * 0.32;
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = size * 0.06;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+      // Clock hands
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx, cy - r * 0.7);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + r * 0.5, cy);
+      ctx.stroke();
+      // Checkmark
+      const ox = cx + r * 0.5, oy = cy + r * 0.5;
+      ctx.strokeStyle = '#36B37E';
+      ctx.lineWidth = size * 0.08;
+      ctx.beginPath();
+      ctx.moveTo(ox - size*0.06, oy);
+      ctx.lineTo(ox, oy + size*0.06);
+      ctx.lineTo(ox + size*0.1, oy - size*0.06);
+      ctx.stroke();
+    }
+    drawIcon('c16', 16);
+    drawIcon('c48', 48);
+    drawIcon('c128', 128);
+  </script>
+</body>
+</html>

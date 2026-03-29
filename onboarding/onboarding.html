@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoLog – Jira Worklog Assistant</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+  <div class="onboarding-container">
+    <!-- Step indicators -->
+    <div class="steps-bar">
+      <div class="step-dot active" data-step="1">1</div>
+      <div class="step-line"></div>
+      <div class="step-dot" data-step="2">2</div>
+      <div class="step-line"></div>
+      <div class="step-dot" data-step="3">3</div>
+    </div>
+
+    <!-- STEP 1: Welcome -->
+    <div id="step-1" class="step active">
+      <div class="step-icon">⚡</div>
+      <h1>Welcome to AutoLog</h1>
+      <p>Log Jira time in seconds with smart extraction, batch logging, and AI-powered descriptions.</p>
+      <div class="features-grid">
+        <div class="feature">📋 Paste &amp; Extract</div>
+        <div class="feature">📑 Batch Logging</div>
+        <div class="feature">⚡ Quick Log</div>
+        <div class="feature">✨ AI Polish</div>
+        <div class="feature">🎯 Daily Targets</div>
+        <div class="feature">🔔 Smart Reminders</div>
+      </div>
+      <!-- ✅ NO onclick — bound in JS -->
+      <button id="ob-start-btn" class="btn-primary btn-lg">Let's Get Started →</button>
+    </div>
+
+    <!-- STEP 2: Jira Connection -->
+    <div id="step-2" class="step">
+      <h2>🔗 Connect to Jira</h2>
+      <p>Enter your Atlassian credentials to start logging time.</p>
+
+      <div class="field">
+        <label for="ob-domain">Jira Domain</label>
+        <div class="input-addon">
+          <input type="text" id="ob-domain" placeholder="your-company">
+          <span class="addon-text">.atlassian.net</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="ob-email">Email</label>
+        <input type="email" id="ob-email" placeholder="you@company.com">
+      </div>
+
+      <div class="field">
+        <label for="ob-token">API Token</label>
+        <input type="password" id="ob-token" placeholder="Your Atlassian API token">
+        <span class="field-help">
+          Get yours at <a href="https://id.atlassian.com/manage-profile/security/api-tokens" target="_blank">Atlassian API Tokens ↗</a>
+        </span>
+      </div>
+
+      <button id="ob-test-btn" class="btn-primary">🧪 Test &amp; Connect</button>
+      <div id="ob-test-status" class="test-status"></div>
+
+      <div class="step-nav">
+        <!-- ✅ NO onclick -->
+        <button id="ob-back-to-1" class="btn-link">← Back</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Done -->
+    <div id="step-3" class="step">
+      <div class="step-icon">🎉</div>
+      <h1>You're All Set!</h1>
+      <p>AutoLog is connected and ready to use. Click the extension icon in your browser toolbar to start logging.</p>
+
+      <div class="tips-card">
+        <h3>Quick Tips</h3>
+        <ul>
+          <li><strong>Extract tab:</strong> Paste work notes, auto-detect issues &amp; time</li>
+          <li><strong>Batch tab:</strong> Log multiple entries with one click</li>
+          <li><strong>Quick tab:</strong> Log a single entry fast</li>
+          <li><strong>AI Polish:</strong> Let AI clean up your descriptions</li>
+          <li><strong>Calendar:</strong> Select past dates to backfill logs</li>
+        </ul>
+      </div>
+
+      <!-- ✅ NO onclick -->
+      <button id="ob-finish-btn" class="btn-primary btn-lg">Open AutoLog ⚡</button>
+      <br><br>
+      <!-- ✅ NO onclick -->
+      <button id="ob-close-btn" class="btn-link">Close this tab</button>
+    </div>
+  </div>
+
+  <script src="../lib/license.js"></script>
+  <script src="onboarding.js"></script>
+</body>
+</html>

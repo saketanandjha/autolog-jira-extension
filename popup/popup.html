@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoLog – Jira Worklog Assistant</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <!-- LICENSE GATE -->
+  <div id="license-gate" style="display:none">
+    <div class="gate-card">
+      <h2>🔒 AutoLog <small style="font-weight:normal;opacity:0.7;">Jira Worklog</small></h2>
+      <p id="gate-message"></p>
+      <a id="buy-license-btn" 
+   href="https://saketanand.gumroad.com/l/jira_autolog"
+   target="_blank"
+   class="btn-primary">
+   Buy License
+</a>
+      <input type="text" id="gate-key-input" placeholder="Enter license key...">
+      <button id="gate-activate-btn" class="btn-primary">Activate</button>
+      <div id="gate-status" class="gate-status"></div>
+    </div>
+  </div>
+
+  <!-- SETUP BANNER -->
+  <div id="setup-banner" style="display:none">
+    <div class="setup-card">
+      <div class="setup-icon">⚡</div>
+      <h2>Welcome to AutoLog</h2>
+      <p style="margin-bottom:6px;">Jira Worklog Assistant</p>
+      <p>Connect your Jira account to start logging time.</p>
+      <button id="setup-start-btn" class="btn-primary">Quick Setup</button>
+      <button id="setup-advanced-btn" class="btn-link">Advanced Settings</button>
+    </div>
+  </div>
+
+  <div id="trial-banner" class="trial-banner" style="display:none;"></div>
+  
+  <!-- MAIN APP -->
+  <div id="main-app" style="display:none">
+
+    <!-- Header -->
+    <div class="app-header">
+      <div class="header-left">
+        <span class="logo">
+          ⚡ AutoLog 
+          <small style="opacity:0.7;font-weight:normal;">Jira</small>
+        </span>
+      </div>
+      <div class="header-right">
+        <button id="sync-btn" class="icon-btn" title="Sync with Jira">🔄</button>
+        <button id="settings-btn" class="icon-btn" title="Settings">⚙️</button>
+      </div>
+    </div>
+
+    <!-- User Info Bar -->
+    <div class="user-info-bar">
+      <span id="uib-name">User</span>
+      <span id="uib-email" class="uib-email"></span>
+      <span id="uib-date" class="uib-date"></span>
+    </div>
+
+    <!-- Tracker -->
+    <div class="tracker-card">
+      <div id="tracker-loading" class="tracker-loading" style="display:none">
+        <div class="spinner"></div>
+        <span>Syncing...</span>
+      </div>
+      <div class="tracker-row">
+        <div class="tracker-stat">
+          <span class="tracker-label">Logged</span>
+          <span id="tracker-logged" class="tracker-value">0m</span>
+        </div>
+        <div class="tracker-stat">
+          <span class="tracker-label">Target</span>
+          <span id="tracker-target" class="tracker-value">8h</span>
+        </div>
+        <div class="tracker-stat">
+          <span id="tracker-remaining" class="tracker-remaining">8h remaining</span>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-bar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- Weekly View -->
+    <div class="weekly-strip">
+      <div class="week-day" title="Mon">M</div>
+      <div class="week-day" title="Tue">T</div>
+      <div class="week-day" title="Wed">W</div>
+      <div class="week-day" title="Thu">T</div>
+      <div class="week-day" title="Fri">F</div>
+      <div class="week-day" title="Sat">S</div>
+      <div class="week-day" title="Sun">S</div>
+    </div>
+
+    <!-- Calendar Bar -->
+    <div id="cal-bar" class="cal-bar">
+      <span id="cal-bar-text">Today</span>
+      <span id="cal-bar-action" class="cal-bar-action">▾</span>
+    </div>
+    <div id="cal-body" class="cal-body" style="display:none">
+      <div class="cal-nav">
+        <button id="cal-prev" class="cal-nav-btn">◀</button>
+        <span id="cal-month-label"></span>
+        <button id="cal-next" class="cal-nav-btn">▶</button>
+        <button id="cal-today-btn" class="cal-today-btn">Today</button>
+      </div>
+      <div id="cal-grid" class="cal-grid"></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="extract">📋 Extract</button>
+      <button class="tab-btn" data-tab="batch">📑 Batch</button>
+      <button class="tab-btn" data-tab="quick">⚡ Quick</button>
+    </div>
+
+    <!-- EXTRACT TAB -->
+    <div id="tab-extract" class="tab-panel active">
+      <div class="extract-toolbar">
+        <div class="template-controls">
+          <button id="template-btn" class="btn-sm" title="Templates">📁 Templates</button>
+          <div id="template-dropdown" class="template-dropdown" style="display:none">
+            <div id="template-list"></div>
+            <div class="template-save-row">
+              <input type="text" id="template-name-input" placeholder="Template name...">
+              <button id="template-save-btn" class="btn-sm">💾 Save</button>
+            </div>
+          </div>
+        </div>
+        <button id="ai-enhance-btn" class="btn-sm btn-accent">✨ AI Polish</button>
+      </div>
+
+      <textarea id="extract-textarea"
+        placeholder="Paste your Jira work notes here...&#10;&#10;Example:&#10;PROJ-123 2h Fixed login bug&#10;PROJ-456 1h 30m Code review&#10;PROJ-789 45m Updated docs"></textarea>
+
+      <div class="extract-actions">
+        <button id="extract-btn" class="btn-primary">🔍 Extract</button>
+        <button id="extract-clear-btn" class="btn-sm">Clear</button>
+      </div>
+
+      <div id="extract-status" class="extract-status-msg" style="display:none"></div>
+
+      <div id="extract-preview" class="extract-preview" style="display:none">
+        <table class="extract-table">
+          <thead>
+            <tr>
+              <th>Issue</th>
+              <th>Time</th>
+              <th>Description</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="extract-preview-body"></tbody>
+        </table>
+        <button id="extract-log-all-btn" class="btn-primary btn-full">Log All to Jira</button>
+      </div>
+    </div>
+
+    <!-- BATCH TAB -->
+    <div id="tab-batch" class="tab-panel">
+      <div class="batch-date-bar">
+        <button id="batch-date-prev" class="btn-sm">◀</button>
+        <input type="date" id="batch-global-date">
+        <button id="batch-date-next" class="btn-sm">▶</button>
+        <button id="batch-date-today" class="btn-sm">Today</button>
+        <label class="batch-per-row-label">
+          <input type="checkbox" id="batch-per-row-dates"> Per-row dates
+        </label>
+      </div>
+      <div id="batch-rows" class="batch-rows"></div>
+      <div class="batch-actions">
+        <button id="batch-add-btn" class="btn-sm">+ Add Row</button>
+        <button id="batch-log-btn" class="btn-primary">Log All</button>
+      </div>
+    </div>
+
+    <!-- QUICK TAB -->
+    <div id="tab-quick" class="tab-panel">
+      <div id="quick-detected" class="quick-detected" style="display:none">
+        🎯 Detected: <strong id="quick-detected-key"></strong>
+      </div>
+      <div class="quick-form">
+        <input type="text" id="quick-issue" placeholder="PROJ-123" class="quick-input">
+        <input type="text" id="quick-time" placeholder="2h 30m" class="quick-input">
+        <input type="date" id="quick-date" class="quick-input">
+
+        <div class="shortcut-chips">
+          <button class="shortcut-chip" data-time="30m">30m</button>
+          <button class="shortcut-chip" data-time="1h">1h</button>
+          <button class="shortcut-chip" data-time="2h">2h</button>
+          <button class="shortcut-chip" data-time="4h">4h</button>
+          <button class="shortcut-chip" data-time="8h">8h</button>
+        </div>
+
+        <textarea id="quick-desc" placeholder="What did you work on?" rows="2"></textarea>
+        <button id="quick-log-btn" class="btn-primary btn-full">Log to Jira</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <!-- ERROR FALLBACK -->
+  <div id="error-fallback" style="display:none">
+    <div class="error-card">
+      <h3>⚠️ Something went wrong</h3>
+      <p id="error-msg"></p>
+      <button id="reload-btn" class="btn-primary">Reload</button>
+    </div>
+  </div>
+
+  <script src="../lib/license.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
